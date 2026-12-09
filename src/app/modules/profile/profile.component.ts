@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from 'src/app/shared/services/user.service';
 import { ModalDirective } from 'ngx-bootstrap';
 import { Apollo } from 'apollo-angular';
+import { ErrorService } from 'src/app/shared/components/error-modal/error.service';
 import { CurrentUserUpdate } from './profile.graphql';
 
 @Component({
@@ -27,7 +28,7 @@ export class ProfileComponent implements OnInit {
   showConsultation = false;
   openUploader: boolean;
 
-  constructor(private userService: UserService, private apollo: Apollo) { }
+  constructor(private userService: UserService, private apollo: Apollo, private errorService: ErrorService) { }
 
   ngOnInit() {
     this.getCurrentUser();
@@ -97,6 +98,8 @@ export class ProfileComponent implements OnInit {
     }).subscribe ((res) => {
       this.closeModal();
       this.userService.getCurrentUser();
+    }, err => {
+      this.errorService.showErrorModal(err);
     });
   }
 

@@ -60,8 +60,22 @@ constructor(
         }
       }, (err: any) => {
         this.userLoaded$.next(false);
+        // this query is the logged-in probe — an auth failure means "logged out", not a user-facing error
+        if (this.isAuthError(err)) {
+          this.tokenService.clearToken();
+          return;
+        }
         this.toastService.displayToast('error', err);
       });
+  }
+
+  private isAuthError(err: any): boolean {
+    if (err && err.networkError && err.networkError.status === 401) {
+      return true;
+    }
+    const messages = ((err && err.graphQLErrors) || []).map(e => e && e.message);
+    messages.push(err && err.message);
+    return messages.some(m => m && /unauthorized|invalid access token/i.test(m));
   }
 }
 

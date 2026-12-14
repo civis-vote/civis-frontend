@@ -58,14 +58,10 @@
         </div>
 
         <div class="login-change-cta">
-          <button class="btn btn-transparent p-0">
-            {{'Change email/username' | translate}}
+          <button class="btn btn-transparent p-0" (click)="openModal() ; updateField = 'email'">
+            {{'Change email' | translate}}
             <span><i class="fa fa-angle-right ml-2"></i></span>
           </button>
-        </div>
-
-        <div class="login-change-cta reset-cta" [routerLink]="['/auth', 'forgot-password']">
-          {{'Reset password' | translate}}
         </div>
 
       </div>
@@ -274,19 +270,6 @@
                 </div>
               </div>
               <div *ngIf="updateField == 'email'">
-                <div class="info-tips">
-                  {{'When you change your email, you will be looged out and will need to confirm it when logging into your account again' | translate}}
-                </div>
-                <div class="input-box">
-                  <label>{{'Type your current password' | translate}}</label>
-                  <div class="input-box__border">
-                    <input [placeholder]="'Password' | translate" id="password" #password="ngModel" name="password" aria-label="'Password' | translate"
-                      [(ngModel)]="user.password" required />
-                  </div>
-                  <div *ngIf="password.invalid && (password.touched || userForm.submitted)" class="error-msg">
-                    <div>{{'Password is required' | translate}}</div>
-                  </div>
-                </div>
                 <div class="input-box">
                   <label>{{'Enter your new email' | translate}}</label>
                   <div class="input-box__border">

@@ -42,6 +42,13 @@ export class TokenService {
     }
   }
 
+  clearToken() {
+    this.token = '';
+    this.expiresAt = '';
+    localStorage.removeItem('civis-token');
+    localStorage.removeItem('civis-token_expires');
+  }
+
   storeToken(tokenObject: any) {
     const token = tokenObject.accessToken;
     const expiresAt = tokenObject.expiresAt;

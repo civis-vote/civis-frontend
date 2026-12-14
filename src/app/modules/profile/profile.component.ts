@@ -19,8 +19,7 @@ export class ProfileComponent implements OnInit {
     firstName: '',
     lastName: '',
     email: null,
-    phoneNumber: null,
-    password: ''
+    phoneNumber: null
   };
   updateField = '';
   showSettings = false;
